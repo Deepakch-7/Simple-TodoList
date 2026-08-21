@@ -49,9 +49,13 @@ class SimpleTodo extends Component {
       <div className="todo-container">
         <h1>My Simple Todolist</h1>
         <ul>
-          {todolist.map((ele) => (
-            <Todoitem key={ele.id} todoitem={ele} onDelete={this.onDelete} />
-          ))}
+          {todolist.length != 0 ? (
+            todolist.map((ele) => (
+              <Todoitem key={ele.id} todoitem={ele} onDelete={this.onDelete} />
+            ))
+          ) : (
+            <p>no Todo work</p>
+          )}
         </ul>
       </div>
     );
